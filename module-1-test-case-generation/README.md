@@ -79,12 +79,12 @@ module-1-test-case-generation/
 
 Gebruik deze aliassen in imports; schrijf géén diepe relatieve paden tussen de lagen.
 
-| Alias | Verwijst naar |
-|-------|---------------|
-| `@fixtures/*` | `./sparta/fixtures/*` |
+| Alias               | Verwijst naar               |
+| ------------------- | --------------------------- |
+| `@fixtures/*`       | `./sparta/fixtures/*`       |
 | `@hello-world-ui/*` | `./sparta/ui/hello-world/*` |
-| `@configuration/*` | `./configuration/*` |
-| `@auth/*` | `./.auth/*` |
+| `@configuration/*`  | `./configuration/*`         |
+| `@auth/*`           | `./.auth/*`                 |
 
 ---
 
@@ -201,3 +201,5 @@ Vraag de AI expliciet om beide tests binnen de **bestaande SPARTA-teststructuur*
 > **Hint:** Geef de AI context door te vertellen waar de framework-unit-tests staan (`tests/framework-unit-tests/`). Die helpen hem om binnen het framework goede tests te maken — het zijn een soort _guard rails_ die voorkomen dat hij iets bouwt in een totaal andere structuur. We willen het eigen Cerios **SPARTA**-framework aanhouden.
 
 > **Hint:** Wijs de AI op de [`AGENTS.md`](AGENTS.md). Daarin staat beschreven hoe agents SPARTA-tests moeten schrijven en waar ze zich aan moeten houden.
+
+> **Hint:** Je kan extra context meegeven door een bestand te slepen naar het tekst veld van Copilot.
