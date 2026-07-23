@@ -1,0 +1,24 @@
+{
+	"compilerOptions": {
+		"target": "ES2019",
+		"module": "commonjs",
+		"resolveJsonModule": true,
+		"noEmit": false,
+		"esModuleInterop": true,
+		"forceConsistentCasingInFileNames": true,
+		"strict": true,
+		"skipLibCheck": true,
+		"strictPropertyInitialization": false,
+		"declaration": true,
+		"declarationMap": true,
+		"paths": {
+			"@auth/*": ["./.auth/*"],
+			"@configuration/*": ["./configuration/*"],
+			"@common/*": ["./sparta/common/*"],
+			"@hello-world-ui/*": ["./sparta/ui/hello-world/*"],
+			"@fixtures/*": ["./sparta/fixtures/*"],
+			"@framework/*": ["./tests/framework-unit-tests/*"]
+		}
+	},
+	"include": ["./sparta/**/*.ts", "./tests/**/*.ts", "./.auth/**/*.ts", "playwright.config.ts"]
+}
