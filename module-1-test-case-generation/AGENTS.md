@@ -43,8 +43,7 @@ via `allowedDependencies`. Adding an import that crosses a layer boundary breaks
 
 ## 2. Directory layout (as it actually is on disk)
 
-> Note: the top-level `README.md` describes an older layout (`tests/fixtures/`,
-> `sparta/hello-world/`). The **real** structure below is what the code and the unit tests use.
+> The [`README.md`](README.md) documents this same structure — keep the two in sync if either changes.
 
 ```
 module-1-test-case-generation/
