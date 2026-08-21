@@ -1,6 +1,5 @@
 {
-	"name": "module-1-test-case-generation",
-	"version": "1.0.0",
+	"name": "ai-training-test-automation",
 	"description": "Test automation library for ORT project as boilerplate featuring Playwright-based invokers, asserters, builders, and reusable test components",
 	"keywords": [
 		"ort-project-name",

@@ -1,6 +1,6 @@
 # SPARTA Architecture — Agent Guide
 
-> **Audience:** AI coding agents working in `module-1-test-case-generation`.
+> **Audience:** AI coding agents working in this repository and fulfilling the assignments in the `MODULE-*.md` files.
 > **Purpose:** Understand the SPARTA test architecture so you generate code that fits the
 > layering rules — which are **enforced by unit tests** in `tests/framework-unit-tests/`.
 > A change that violates a layer rule will fail CI even if the end-to-end tests pass.
@@ -17,12 +17,12 @@ patterns so that test files read as plain business language.
 Every UI page/component is modeled with up to four kinds of file. You create only the ones
 you need — a page might have just an asserter, or just an invoker.
 
-| Role | Folder / suffix | Responsibility | May import |
-|------|-----------------|----------------|------------|
+| Role           | Folder / suffix                 | Responsibility                                                                                                  | May import                                        |
+| -------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
 | **DomHandler** | `dom-handlers/*-dom-handler.ts` | Holds Playwright `Locator` definitions and the rawest element access. The single source of truth for selectors. | **Nothing** from the SPARTA UI layers (leaf node) |
-| **Invoker** | `invokers/*-invoker.ts` | Performs **actions** (click, fill, navigate). The "Command" layer. | DomHandlers only |
-| **Asserter** | `asserters/*-asserter.ts` | Performs **verifications** (`expect(...)`). | DomHandlers only |
-| **Enum** | `enums/*.ts` | Pure type-safe data (product names, roles). No logic. | (data only) |
+| **Invoker**    | `invokers/*-invoker.ts`         | Performs **actions** (click, fill, navigate). The "Command" layer.                                              | DomHandlers only                                  |
+| **Asserter**   | `asserters/*-asserter.ts`       | Performs **verifications** (`expect(...)`).                                                                     | DomHandlers only                                  |
+| **Enum**       | `enums/*.ts`                    | Pure type-safe data (product names, roles). No logic.                                                           | (data only)                                       |
 
 ### The dependency rule (hard constraint)
 
@@ -46,7 +46,7 @@ via `allowedDependencies`. Adding an import that crosses a layer boundary breaks
 > The [`README.md`](README.md) documents this same structure — keep the two in sync if either changes.
 
 ```
-module-1-test-case-generation/
+ai-training-test-automation/
 ├── sparta/
 │   ├── fixtures/                          # Wiring: factories + the Playwright fixture
 │   │   ├── hello-world-fixture.ts         # Entry point tests import (uiTest)
@@ -73,14 +73,14 @@ module-1-test-case-generation/
 
 Use these; do not write deep relative imports across roles.
 
-| Alias | Resolves to |
-|-------|-------------|
-| `@fixtures/*` | `./sparta/fixtures/*` |
-| `@hello-world-ui/*` | `./sparta/ui/hello-world/*` |
-| `@configuration/*` | `./configuration/*` |
-| `@auth/*` | `./.auth/*` |
-| `@common/*` | `./sparta/common/*` |
-| `@framework/*` | `./tests/framework-unit-tests/*` |
+| Alias               | Resolves to                      |
+| ------------------- | -------------------------------- |
+| `@fixtures/*`       | `./sparta/fixtures/*`            |
+| `@hello-world-ui/*` | `./sparta/ui/hello-world/*`      |
+| `@configuration/*`  | `./configuration/*`              |
+| `@auth/*`           | `./.auth/*`                      |
+| `@common/*`         | `./sparta/common/*`              |
+| `@framework/*`      | `./tests/framework-unit-tests/*` |
 
 ---
 
@@ -122,15 +122,15 @@ import { uiTest } from "@fixtures/hello-world-fixture";
 import { Products } from "@hello-world-ui/enums/products";
 
 uiTest().describe("Place products in cart", () => {
-  uiTest()("should add products to the cart", async ({ helloWorldUi }) => {
-    // Arrange
-    await helloWorldUi.invoke.login.navigateToSauceDemo();
-    // Act
-    await helloWorldUi.invoke.product.selectProduct(Products.Backpack);
-    await helloWorldUi.invoke.product.selectProduct(Products.RedTShirt);
-    // Assert
-    await helloWorldUi.assert.product.expectCartCountToBe(2);
-  });
+	uiTest()("should add products to the cart", async ({ helloWorldUi }) => {
+		// Arrange
+		await helloWorldUi.invoke.login.navigateToSauceDemo();
+		// Act
+		await helloWorldUi.invoke.product.selectProduct(Products.Backpack);
+		await helloWorldUi.invoke.product.selectProduct(Products.RedTShirt);
+		// Assert
+		await helloWorldUi.assert.product.expectCartCountToBe(2);
+	});
 });
 ```
 
@@ -144,16 +144,19 @@ These live in `tests/framework-unit-tests/`. Treat them as a lint spec — gener
 satisfy all of them.
 
 **`ui-architecture.spec.ts`**
+
 - Layer dependencies must match the table above (Asserter→DomHandler, Invoker→DomHandler, DomHandler→nothing).
 - A UI app under `sparta/ui/<app>/` must not import files from another UI app. Keep apps isolated.
 
 **`sparta-files.spec.ts`**
+
 - All filenames in `sparta/` must be **kebab-case** (`login-dom-handler.ts`, not `LoginDomHandler.ts`).
 - Only `.ts` and `.json` files are allowed in `sparta/`.
 - Suffix conventions: invokers end `-invoker.ts`, asserters end `-asserter.ts`, services end `-service.ts`.
 
 **`test-files.spec.ts`**
-- **Test files (`tests/**/*.spec.ts`, excluding framework-unit-tests) must NOT import `@playwright/test` directly.** Go through SPARTA (`uiTest` and the invoker/asserter facades) instead.
+
+- **Test files (`tests/**/\*.spec.ts`, excluding framework-unit-tests) must NOT import `@playwright/test` directly.** Go through SPARTA (`uiTest` and the invoker/asserter facades) instead.
 - No `*.test.ts` files — use `*.spec.ts`.
 - Test filenames must be kebab-case, ending in `.spec.ts` or `.setup.ts`.
 
@@ -188,6 +191,7 @@ After that, a test reaches it as `helloWorldUi.invoke.checkout.*` / `helloWorldU
 ## 6. Quick do / don't for agents
 
 **Do**
+
 - Put every selector in a DomHandler; reference it from invokers/asserters.
 - Keep actions in invokers, verifications in asserters.
 - Use the `@`-aliases for imports.
@@ -195,6 +199,7 @@ After that, a test reaches it as `helloWorldUi.invoke.checkout.*` / `helloWorldU
 - Write tests in Arrange/Act/Assert using only `uiTest` + the `helloWorldUi` facade.
 
 **Don't**
+
 - Import `@playwright/test` in a `*.spec.ts` test case.
 - Call `page.locator(...)` outside a DomHandler.
 - Make a DomHandler import an invoker/asserter/another DomHandler.

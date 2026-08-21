@@ -1,8 +1,9 @@
 // import fs from "node:fs";
 import path from "node:path";
 
-import { getAllFilesInSpartaFolder, getAllSpartaTypescriptFiles, spartaDir } from "./get-files";
 import { expect, test } from "@playwright/test";
+
+import { getAllFilesInSpartaFolder, getAllSpartaTypescriptFiles, spartaDir } from "./get-files";
 
 test("All typescriptfiles filenames must be kebab-case", () => {
 	const allTypescriptFiles = getAllSpartaTypescriptFiles();

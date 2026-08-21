@@ -1,12 +1,14 @@
-# SPARTA — Simply Powerful Automated Regression Test Architecture
+# Opdrachtomgeving klaarzetten
 
-Dit project is de opdrachtomgeving voor **Module 1** van de AI-cursus. Je werkt in een compleet, werkend Playwright-testframework (het Cerios **SPARTA**-framework) en gaat AI-tools inzetten om nieuwe end-to-end tests te schrijven die binnen dit framework passen.
+Dit project is de opdrachtomgeving voor **alle modules** van de AI-cursus. Je werkt in een compleet, werkend Playwright-testframework (het Cerios **SPARTA**-framework, Simply Powerful Automated Regression Test Architecture) en gaat AI-tools inzetten om nieuwe end-to-end tests te schrijven die binnen dit framework passen.
 
 Het framework is gebouwd rond een **Page Object Model (POM)** dat is opgesplitst met de **Facade**- en **Command**-patronen, zodat testbestanden lezen als gewone bedrijfstaal (business language) zonder Playwright-code of selectors.
 
 ---
 
 ## 🚀 Installatie
+
+Volg alle stappen om het project op te zetten:
 
 1. **Installeer de dependencies**:
 
@@ -39,7 +41,7 @@ Het framework is gebouwd rond een **Page Object Model (POM)** dat is opgesplitst
    npm run test:framework
    ```
 
-6. **Bekijk het rapport** na een testrun:
+6. **Om het rapport** na een testrun **te bekijken**:
 
    ```bash
    npm run report
@@ -52,7 +54,7 @@ Het framework is gebouwd rond een **Page Object Model (POM)** dat is opgesplitst
 ## 📁 Directory Structure
 
 ```
-module-1-test-case-generation/
+ai-training-test-automation/
 ├── sparta/
 │   ├── fixtures/                          # Bedrading: factories + de Playwright-fixture
 │   │   ├── hello-world-fixture.ts         # Entry point die tests importeren (uiTest)
@@ -149,15 +151,15 @@ import { uiTest } from "@fixtures/hello-world-fixture";
 import { Products } from "@hello-world-ui/enums/products";
 
 uiTest().describe("Place products in cart", () => {
-  uiTest()("should add products to the cart", async ({ helloWorldUi }) => {
-    // Arrange
-    await helloWorldUi.invoke.login.navigateToSauceDemo();
-    // Act
-    await helloWorldUi.invoke.product.selectProduct(Products.Backpack);
-    await helloWorldUi.invoke.product.selectProduct(Products.RedTShirt);
-    // Assert
-    await helloWorldUi.assert.product.expectCartCountToBe(2);
-  });
+	uiTest()("should add products to the cart", async ({ helloWorldUi }) => {
+		// Arrange
+		await helloWorldUi.invoke.login.navigateToSauceDemo();
+		// Act
+		await helloWorldUi.invoke.product.selectProduct(Products.Backpack);
+		await helloWorldUi.invoke.product.selectProduct(Products.RedTShirt);
+		// Assert
+		await helloWorldUi.assert.product.expectCartCountToBe(2);
+	});
 });
 ```
 
@@ -165,7 +167,7 @@ uiTest().describe("Place products in cart", () => {
 
 ## ✅ Voordat je begint
 
-Zorg dat het project werkt vóórdat je aan de opdracht begint. Draai **beide** testsuites en controleer dat ze groen zijn:
+Zorg dat het project werkt vóórdat je aan de eerste opdracht begint. Draai **beide** testsuites en controleer dat ze groen zijn:
 
 ```bash
 npm test               # de UI end-to-end tests
@@ -176,30 +178,6 @@ Werken beide? Dan staat je omgeving goed en kun je met een gerust hart de AI zij
 
 ---
 
-## 📝 Opdracht
+## Bij vragen of problemen met installatie
 
-**Assignment uitleg:** Copilot en andere AI-tools hebben verschillende modes, waaronder de geweldige **Plan Mode**. In deze mode maak je eerst een plan voor het schrijven van nieuwe code of het aanpassen van bestaande code. De AI-agent stelt vragen om zaken te verduidelijken, en zo itereer je samen door een plan heen (dat als het goed is steeds beter wordt). Ben je blij met het plan en heb je het gevoel dat de AI begrijpt wat je wilt wijzigen, dan ga je van start door **"Start Implementation"** te selecteren.
-
-### Opdracht
-
-Zet je Copilot (of een andere AI-tool) in **Plan mode** en vraag hem het volgende te bouwen:
-
-1. **Een "happy path"-test** die:
-   - producten in de winkelwagen gooit;
-   - de winkelwagen opent en de artikelen controleert;
-   - op de **Checkout**-knop klikt;
-   - de adresgegevens vult met dummy data en op **Continue** drukt;
-   - het besteloverzicht controleert en op **Finish** drukt;
-   - daarna controleert of er een **bedankpagina** verschijnt.
-
-2. **Een tweede test** die opzettelijk één adresgegeven **niet** invult, en vervolgens controleert dat:
-   - de pagina niet verder kan;
-   - er een duidelijke **validatiemelding** verschijnt die uitlegt waarom je niet verder kunt.
-
-Vraag de AI expliciet om beide tests binnen de **bestaande SPARTA-teststructuur** te maken, zodat ze passen in het framework en niet in een compleet andere structuur belanden.
-
-> **Hint:** Geef de AI context door te vertellen waar de framework-unit-tests staan (`tests/framework-unit-tests/`). Die helpen hem om binnen het framework goede tests te maken — het zijn een soort _guard rails_ die voorkomen dat hij iets bouwt in een totaal andere structuur. We willen het eigen Cerios **SPARTA**-framework aanhouden.
-
-> **Hint:** Wijs de AI op de [`AGENTS.md`](AGENTS.md). Daarin staat beschreven hoe agents SPARTA-tests moeten schrijven en waar ze zich aan moeten houden.
-
-> **Hint:** Je kan extra context meegeven door een bestand te slepen naar het tekst veld van Copilot.
+**Vraag** onze trainers om hulp! Succes!

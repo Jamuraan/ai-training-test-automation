@@ -1,13 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import {
-	getAllFilesInTestFolder,
-	getAllFunctionalTestFiles,
-	getAllTestTypescriptFiles,
-	testDir,
-} from "./get-files";
 import { expect, test } from "@playwright/test";
+
+import { getAllFilesInTestFolder, getAllFunctionalTestFiles, getAllTestTypescriptFiles, testDir } from "./get-files";
 
 for (const npm of ["@playwright/test"]) {
 	test.describe(`test files should not use ${npm}, but SPARTA architecture`, () => {

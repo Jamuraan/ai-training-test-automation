@@ -13,6 +13,7 @@ Door middel van hands-on oefeningen ervaren deelnemers direct hoe AI hen onderst
 ## Leeruitkomsten
 
 Na het volgen van deze training kun je:
+
 - AI effectief inzetten in test automation workflows
 - AI gebruiken om testscripts sneller te schrijven en onderhouden en test-data makkelijker te genereren
 - Repetitieve taken automatiseren met AI-assistentie
@@ -29,7 +30,6 @@ Na het volgen van deze training kun je:
   - Basis JavaScript of TypeScript
   - Git (versiecontrol)
   - Ervaring met IDE (VS Code aanbevolen)
-  
 - **Vereiste tools:**
   - Een IDE (bij voorkeur Visual Studio Code)
   - GitHub Copilot Pro (**_betaald_ abonnement!**)
@@ -38,9 +38,9 @@ Na het volgen van deze training kun je:
 
 ## Hoe start je?
 
-1. Volg de [Installatie & Setup](#installatie--setup) stappen hierboven
-2. Begin met **Module 1** in de respectieve folder
-3. Volg de README in elke module folder voor gedetailleerde instructies
+1. Volg de [Installatie & Setup](#installatie--setup) stappen hieronder
+2. Begin met **Module 1** in `MODULE-1.md` in de root van het project
+3. Volg per module het bijbehorende `MODULE-<nummer>.md` bestand voor de opdracht
 4. Werk de hands-on oefeningen stap voor stap af
 5. Experimenteer en verken AI mogelijkheden!
 6. Vraag je trainers om hulp en advies
@@ -48,36 +48,37 @@ Na het volgen van deze training kun je:
 ## Installatie & Setup
 
 ### 1. Clone de repository
+
 ```bash
 git clone <repository-url>
 cd ai-training-test-automation
 ```
 
-### 2. Ga naar een module en installeer dependencies
-```bash
-cd module-1-test-case-generation
-npm install
-```
+### 2. Opdrachtomgeving installatie
+
+Volg de **Installatie** instructies in [`README.md`](README.md) in de root van het project
 
 ### 3. GitHub Copilot Pro activeren
+
 - Zorg voor een **actief GitHub Copilot Pro abonnement**
 - Verificatie in VS Code: Extensions → GitHub Copilot → Sign in
 
 ### 4. Configureer je IDE
+
 - Open het project in VS Code
 - Installeer de aanbevolen extensions (automatisch gevraagd)
 
 ## Modulen & Opdrachten
 
-| # | Module | Categorie | Beschrijving |
-|---|--------|------|--------------|
-| 1 | Test case generation | Codeontwikkeling & refactoring | Automatisch testscripts genereren met AI |
-| 2 | Test Data & Fixtures | Testing & QA | AI-assisted test data generatie |
-| 3 | Review & Summarize documentation | Documentatie & Kennismanagement | Technische documentatie laten analyseren en samenvatten met AI |
-| 4 | Error handling & debugging | Codeontwikkeling & refactoring | Fouten sneller opsporen, verklaren en oplossen met AI-ondersteuning |
-| 5 | Custom X-path generation | Testing & QA | Betrouwbare en onderhoudbare XPath-selectors genereren met AI |
-| 6 | Code explanation | Codeontwikkeling & refactoring | Complexe testcode begrijpelijk maken met AI-uitleg en context |
-| 7 | Migratie ondersteuning | Testing | Testautomatisering migreren tussen tools/frameworks met AI-begeleiding |
+| #   | Module                           | Categorie                       | Beschrijving                                                           |
+| --- | -------------------------------- | ------------------------------- | ---------------------------------------------------------------------- |
+| 1   | Test case generation             | Codeontwikkeling & refactoring  | Automatisch testscripts genereren met AI                               |
+| 2   | Test Data & Fixtures             | Testing & QA                    | AI-assisted test data generatie                                        |
+| 3   | Review & Summarize documentation | Documentatie & Kennismanagement | Technische documentatie laten analyseren en samenvatten met AI         |
+| 4   | Error handling & debugging       | Codeontwikkeling & refactoring  | Fouten sneller opsporen, verklaren en oplossen met AI-ondersteuning    |
+| 5   | Custom X-path generation         | Testing & QA                    | Betrouwbare en onderhoudbare XPath-selectors genereren met AI          |
+| 6   | Code explanation                 | Codeontwikkeling & refactoring  | Complexe testcode begrijpelijk maken met AI-uitleg en context          |
+| 7   | Migratie ondersteuning           | Testing                         | Testautomatisering migreren tussen tools/frameworks met AI-begeleiding |
 
 ## Trainers
 
@@ -85,36 +86,43 @@ npm install
 - Nichal Joosse
 
 **Course contributors:**
+
 - Pascal de Beer
 - Jason Tuscano
 
 ## Structuur Repository
 
+Alle modules delen één opdrachtomgeving in de root van het project. De opdrachten staan als losse `MODULE-*.md` bestanden naast die omgeving.
+
 ```
 ai-training-test-automation/
-├── module-1-test-case-generation/
-├── module-2-test-data-generation/
-├── module-3-review-documentation/
-├── module-4-error-debugging/
-├── module-5-xpath-generation/
-├── module-6-code-explanation/
-├── module-7-migratie-ondersteuning/
-└── README.md
+├── sparta/            # Het SPARTA-testframework (fixtures + ui/hello-world)
+├── tests/             # end2end/, setup/ en framework-unit-tests/
+├── configuration/     # env-vars (urls, testgebruikers)
+├── .auth/             # Test-user provider + opgeslagen auth-states
+├── MODULE-1.md        # Opdracht module 1
+├── ...                # (module 2 t/m 6)
+├── MODULE-7.md        # Opdracht module 7
+├── AGENTS.md          # Framework-regels voor AI-agents
+├── COURSE.md          # Dit document
+├── README.md          # Installatie & uitleg van de opdrachtomgeving
+├── playwright.config.ts
+├── tsconfig.json
+└── package.json
 ```
 
 ## Benodigde Abonnementen & Licenties
 
 - **GitHub Copilot Pro** - €10/maand (verplicht, voor 1 maand)
 - **VS Code** - Gratis
-- **Cypress** - Gratis
 - **Playwright** - Gratis
-- **Postman** - Gratis versie voldoende
+- Extra: **Postman** - Gratis versie voldoende
 
 ## Tips voor succesvol leren
 
-- Zet GitHub Copilot in als je AI assistent, niet als replacement voor kritisch denken
+- Zet GitHub Copilot (Of een andere AI-tool) in als je AI assistent, niet als vervanging voor kritisch denken
 - Experimenteer met verschillende prompts om betere resultaten te krijgen
-- Lees gegenereerde code altijd kritisch door voordat je het gebruikt
+- Lees gegenereerde code en andere wijzigingen altijd kritisch door voordat je het gebruikt en accepteert
 - Deel je bevindingen en learnings met collega's
 
 ## Licentie
