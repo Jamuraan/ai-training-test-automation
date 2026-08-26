@@ -1,6 +1,6 @@
 # Opdrachtomgeving klaarzetten
 
-Dit project is de opdrachtomgeving voor **alle modules** van de AI-cursus. Je werkt in een compleet, werkend Playwright-testframework (het Cerios **SPARTA**-framework, Simply Powerful Automated Regression Test Architecture) en gaat AI-tools inzetten om nieuwe end-to-end tests te schrijven die binnen dit framework passen.
+Dit project is de opdrachtomgeving voor **alle modules** van de AI-cursus. Je werkt in een compleet, werkend Playwright-testframework (het Cerios **SPARTA**-framework, **S**imply **P**owerful **A**utomated **R**egression **T**est **A**rchitecture) en gaat AI-tools inzetten om nieuwe end-to-end tests te schrijven die binnen dit framework passen, test-data laten genereren, code en errors uitleggen.
 
 Het framework is gebouwd rond een **Page Object Model (POM)** dat is opgesplitst met de **Facade**- en **Command**-patronen, zodat testbestanden lezen als gewone bedrijfstaal (business language) zonder Playwright-code of selectors.
 

@@ -9,6 +9,10 @@ export class ProductInvoker {
 		await productLocator.click();
 	}
 
+	async viewProductDetails(product: Products): Promise<void> {
+		await this._productDomHandler.getProductTitleLocator(product).click();
+	}
+
 	async openShoppingCart(): Promise<void> {
 		await this._productDomHandler.btnShoppingCart.click();
 	}

@@ -10,6 +10,8 @@ export class ProductDomHandler {
 	readonly btnAddToCartRedTShirt: Locator;
 	readonly cartCount: Locator;
 	readonly btnShoppingCart: Locator;
+	readonly btnBackToProducts: Locator;
+	readonly productTitle: Locator;
 
 	constructor(private readonly _page: Page) {
 		this.btnAddToCartBackpack = this._page.locator('[data-test="add-to-cart-sauce-labs-backpack"]');
@@ -20,6 +22,12 @@ export class ProductDomHandler {
 		this.btnAddToCartRedTShirt = this._page.locator('[data-test="add-to-cart-test.allthethings()-t-shirt-(red)"]');
 		this.cartCount = this._page.locator('[data-test="shopping-cart-badge"]');
 		this.btnShoppingCart = this._page.locator('[data-test="shopping-cart-link"]');
+		this.btnBackToProducts = this._page.locator('[data-test="back-to-product"]');
+		this.productTitle = this._page.locator('[data-test="inventoryitem-name"]');
+	}
+
+	getProductTitleLocator(productName: string): Locator {
+		return this.productTitle.filter({ hasText: productName });
 	}
 
 	getProductLocator(product: string): Locator {

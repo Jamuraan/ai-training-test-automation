@@ -33,11 +33,6 @@ Vraag je AI-tool (kan in **Plan mode**) het volgende te bouwen:
 Vraag de AI expliciet om deze data en fixtures binnen de **bestaande SPARTA-teststructuur** te bouwen, zodat alles logisch past in het framework en niet in een compleet andere structuur belandt.
 
 > **Hint:** Geef de AI context door te vertellen dat deze opdracht draait om **testdata, fixtures en herbruikbare domeinwaarden** en dat alles binnen het bestaande SPARTA-framework moet blijven.
->
-> **Hint:** Je kan extra context meegeven door relevante bestanden te slepen naar het tekstveld van Copilot of een andere AI-tool, bijvoorbeeld:
->
-> - [sparta/ui/hello-world/enums/products.ts](sparta/ui/hello-world/enums/products.ts)
-> - [sparta/fixtures/hello-world-fixture.ts](sparta/fixtures/hello-world-fixture.ts)
 
 ## Wat je van de AI verwacht
 
@@ -54,13 +49,6 @@ De AI moet niet alleen “wat random data” genereren, maar de data op een slim
 Gebruik een prompt in de stijl van deze opdracht:
 
 > Werk in Plan mode en genereer binnen het bestaande SPARTA-framework een herbruikbare set testdata voor een checkout-flow. Maak een positieve dataset en een negatieve dataset voor adresvalidatie, gebruik de bestaande architectuur en mapstructuur, en respecteer alle regels in tests/framework-unit-tests en AGENTS.md. De output moet herbruikbaar zijn in Playwright-tests, zonder losse, ongeorganiseerde mock-data in een verkeerde map te plaatsen. Geef me concrete bestanden en data-structuren die binnen SPARTA passen.
-
-Je kunt de AI ook expliciet vragen om:
-
-- meerdere validatiegevallen te genereren;
-- verschillende edge cases te noemen;
-- een korte uitleg te geven waarom elke waarde relevant is;
-- de data te plaatsen in de juiste SPARTA-lagen in plaats van alleen in de spec-file.
 
 ---
 

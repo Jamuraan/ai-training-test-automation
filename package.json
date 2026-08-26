@@ -17,6 +17,7 @@
 		"test": "playwright test --project=hello-world",
 		"test:framework": "playwright test --project=sparta-framework-tests",
 		"test:headed": "playwright test --project=hello-world --headed",
+		"test:module-4": "playwright test --project=module-4",
 		"update-all-packages": "npm-check-updates -u && npm install"
 	},
 	"devDependencies": {
