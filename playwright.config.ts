@@ -28,11 +28,5 @@ export default defineConfig({
 			name: "sparta-framework-tests",
 			testDir: "./tests/framework-unit-tests",
 		},
-		{
-			name: "module-4",
-			use: { ...devices["Desktop Chrome"] },
-			dependencies: ["setup"],
-			testDir: "./tests/module-4",
-		},
 	],
 });

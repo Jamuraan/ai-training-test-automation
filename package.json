@@ -17,12 +17,12 @@
 		"test": "playwright test --project=hello-world",
 		"test:framework": "playwright test --project=sparta-framework-tests",
 		"test:headed": "playwright test --project=hello-world --headed",
-		"test:module-4": "playwright test --project=module-4",
+		"test:module-4": "playwright test --project=module-4 --config=playwright.opdracht-4.config.ts",
 		"update-all-packages": "npm-check-updates -u && npm install"
 	},
 	"devDependencies": {
 		"@playwright/test": "^1.57.0",
-		"@types/node": "^25.5.0",
+		"@types/node": "^25.9.5",
 		"dotenv": "^17.3.1",
 		"envalid": "^8.1.1",
 		"knip": "^6.1.1",

@@ -20,5 +20,5 @@
 			"@framework/*": ["./tests/framework-unit-tests/*"]
 		}
 	},
-	"include": ["./sparta/**/*.ts", "./tests/**/*.ts", "./.auth/**/*.ts", "playwright.config.ts"]
+	"include": ["./sparta/**/*.ts", "./tests/**/*.ts", "./.auth/**/*.ts", "playwright*.config.ts"]
 }
