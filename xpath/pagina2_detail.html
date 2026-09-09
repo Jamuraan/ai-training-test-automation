@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="nl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Projectdetail | Opdracht 5</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="top">
+            <div class="logo" role="img" aria-label="Trainingslogo">^^</div>
+            <div>
+                <div class="brand">Project Data Portal</div>
+                <div class="sub">AI Test Automation Training</div>
+            </div>
+        </div>
+    </header>
+    <nav>
+        <div class="nav"><a class="" href="pagina1_home.html">Projecten</a><a class="active"
+                href="pagina2_detail.html?project=delta-noord-1042">Projectdetail</a></div>
+    </nav>
+    <main><a class="back" href="pagina1_home.html">← Terug naar projecten</a>
+        <h1 id="projectTitle">Delta Verbinding Noord</h1>
+        <p class="intro">Projectdetail en bijbehorende gegevens.</p>
+        <div class="meta">
+            <div class="box"><span class="label">Projectnummer</span><span class="value"
+                    data-field="projectNumber"></span></div>
+            <div class="box"><span class="label">Status</span><span class="value" data-field="status"></span></div>
+            <div class="box"><span class="label">Contractmanager</span><span class="value" data-field="manager"></span>
+            </div>
+            <div class="box"><span class="label">Opdrachtgever</span><span class="value"
+                    data-field="opdrachtgever"></span></div>
+        </div>
+        <div class="card" id="projectInformation">
+            <div class="card-head">Projectinformatie</div>
+            <div class="card-body">
+                <table>
+                    <tr>
+                        <th>Projectnummer</th>
+                        <td><span data-field="projectNumber"></span></td>
+                    </tr>
+                    <tr>
+                        <th>Status</th>
+                        <td><span data-field="status"></span></td>
+                    </tr>
+                    <tr>
+                        <th>Contractmanager</th>
+                        <td><span data-field="manager"></span></td>
+                    </tr>
+                    <tr>
+                        <th>Projectmanager</th>
+                        <td><span>Robin de Vries</span></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="card" id="contractSection">
+            <div class="card-head">Contract</div>
+            <div class="card-body">
+                <table>
+                    <tr>
+                        <th>Contract</th>
+                        <td><span data-field="contract"></span></td>
+                    </tr>
+                    <tr>
+                        <th>Contractmanager</th>
+                        <td><span data-field="manager"></span></td>
+                    </tr>
+                    <tr>
+                        <th>Status</th>
+                        <td><span data-field="status"></span></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="card" id="organizationSection">
+            <div class="card-head">Organisatie</div>
+            <div class="card-body">
+                <table>
+                    <tr>
+                        <th>Contractmanager</th>
+                        <td><span>Sam Peters</span></td>
+                    </tr>
+                    <tr>
+                        <th>Opdrachtgever</th>
+                        <td><span data-field="opdrachtgever"></span></td>
+                    </tr>
+                    <tr>
+                        <th>Contractmanager</th>
+                        <td><span data-field="manager"></span></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-head">Relaties</div>
+            <div class="card-body">
+                <table>
+                    <tr>
+                        <th>Gerelateerd project</th>
+                        <td><span>Delta Verbinding Noord-West</span></td>
+                    </tr>
+                    <tr>
+                        <th>Gerelateerd project</th>
+                        <td><span>Rivierkade Noord</span></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </main>
+    <script src="detail.js"></script>
+    <footer style="text-align: center;">© Cerios · Fictieve gegevens · Geen productiegegevens</footer>
+</body>
+
+</html>

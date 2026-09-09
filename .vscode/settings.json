@@ -12,5 +12,8 @@
 	"oxc.typeAware": true,
 	"[typescript]": {
 		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"[html]": {
+		"editor.defaultFormatter": "vscode.html-language-features"
 	}
 }
