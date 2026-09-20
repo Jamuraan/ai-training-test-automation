@@ -10,7 +10,7 @@ Vraag je AI-tool (kan in **Plan mode**) het volgende te bouwen:
 
 1. **Een set met geldige testdata** voor een happy-path flow, bijvoorbeeld:
    - geldige gebruikersgegevens;
-   - realistische adresgegevens zoals voornaam, achternaam, straat, postcode, plaats en land;
+   - realistische adresgegevens zoals voornaam, achternaam en postcode;
    - minimaal één of meerdere producten die logisch in de winkelwagen passen;
    - een volledig en consistent orderrecord dat in meerdere tests kan worden hergebruikt.
 
@@ -27,10 +27,8 @@ Vraag je AI-tool (kan in **Plan mode**) het volgende te bouwen:
 4. **Een kleine reeks concrete scenario’s** die de AI moet kunnen genereren, bijvoorbeeld:
    - positieve checkout-gegevens;
    - negatieve checkout-gegevens;
-   - grenswaarden voor postcode, naam of land indien van toepassing;
+   - grenswaarden voor postcode;
    - meerdere productcombinaties in de winkelwagen.
-
-Vraag de AI expliciet om deze data en fixtures binnen de **bestaande SPARTA-teststructuur** te bouwen, zodat alles logisch past in het framework en niet in een compleet andere structuur belandt.
 
 > **Hint:** Geef de AI context door te vertellen dat deze opdracht draait om **testdata, fixtures en herbruikbare domeinwaarden** en dat alles binnen het bestaande SPARTA-framework moet blijven.
 

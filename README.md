@@ -5,7 +5,9 @@ Ontdek hoe AI testautomatisering slimmer, sneller en effectiever maakt. In deze 
 ## Over deze training
 
 **Niveau:** AI Bedreven (Toepassen in je rol)
-**Duur:** 3-4 uur
+
+**Duur:** 2-3 uur
+
 **Format:** Mix van theorie en praktische hands-on oefeningen
 
 Door middel van hands-on oefeningen ervaren deelnemers direct hoe AI hen ondersteunt bij het ontwerpen, ontwikkelen en onderhouden van geautomatiseerde tests.
@@ -27,7 +29,7 @@ Na het volgen van deze training kun je:
   - AI
     - Certificaat Nationale AI introductie **of**
     - Cerios AI Basistraining (of “Werken met Generatieve AI”)
-  - Basis JavaScript of TypeScript
+  - Basis TypeScript (of JavaScript)
   - Git (versiecontrol)
   - Ervaring met IDE (VS Code aanbevolen)
 - **Vereiste tools:**
@@ -56,7 +58,7 @@ cd ai-training-test-automation
 
 ### 2. Opdrachtomgeving installatie
 
-Volg de **Installatie** instructies in [`docs/SETUP.md`](docs/SETUP.md) in de root van het project
+Volg de **Installatie** instructies in [`SETUP.md`](docs/SETUP.md) in de map `docs/` van het project
 
 ### 3. GitHub Copilot Pro activeren
 
@@ -70,15 +72,14 @@ Volg de **Installatie** instructies in [`docs/SETUP.md`](docs/SETUP.md) in de ro
 
 ## Modulen & Opdrachten
 
-| #   | Module                           | Categorie                       | Beschrijving                                                        |
-| --- | -------------------------------- | ------------------------------- | ------------------------------------------------------------------- |
-| 1   | Test case generation             | Codeontwikkeling & refactoring  | Automatisch testscripts genereren met AI                            |
-| 2   | Test Data & Fixtures             | Testing & QA                    | AI-assisted test data generatie                                     |
-| 3   | Code explanation                 | Codeontwikkeling & refactoring  | Complexe testcode begrijpelijk maken met AI-uitleg en context       |
-| 4   | Error handling & debugging       | Codeontwikkeling & refactoring  | Fouten sneller opsporen, verklaren en oplossen met AI-ondersteuning |
-| 5   | Custom X-path generation         | Testing & QA                    | Betrouwbare en onderhoudbare XPath-selectors genereren met AI       |
-| 6   | Review & Summarize documentation | Documentatie & Kennismanagement | Technische documentatie laten analyseren en samenvatten met AI      |
-| 7   | Migration Support (Bonus!)       | Codeontwikkeling & refactoring  | Complexe migraties uitvoeren en ondersteunen met behult van AI      |
+| #   | Module                     | Categorie                      | Beschrijving                                                        |
+| --- | -------------------------- | ------------------------------ | ------------------------------------------------------------------- |
+| 1   | Test case generation       | Codeontwikkeling & refactoring | Automatisch testscripts genereren met AI                            |
+| 2   | Test Data & Fixtures       | Testing & QA                   | AI-assisted test data generatie                                     |
+| 3   | Code explanation           | Codeontwikkeling & refactoring | Complexe testcode begrijpelijk maken met AI-uitleg en context       |
+| 4   | Error handling & debugging | Codeontwikkeling & refactoring | Fouten sneller opsporen, verklaren en oplossen met AI-ondersteuning |
+| 5   | Custom X-path generation   | Testing & QA                   | Betrouwbare en onderhoudbare XPath-selectors genereren met AI       |
+| 6   | Migration Support (Bonus!) | Codeontwikkeling & refactoring | Complexe migraties uitvoeren en ondersteunen met behulp van AI      |
 
 ## Trainers
 
@@ -88,7 +89,6 @@ Volg de **Installatie** instructies in [`docs/SETUP.md`](docs/SETUP.md) in de ro
 **Course contributors:**
 
 - Pascal de Beer
-- Jason Tuscano
 
 ## Structuur Repository
 
@@ -102,8 +102,8 @@ ai-training-test-automation/
 ├── .auth/             # Test-user provider + opgeslagen auth-states
 ├── docs
 |  ├── opdracht-1-test-case-generation.md         # Opdracht module 1
-|  ├── ...                                        # Modules 2 t/m 6
-|  ├── opdracht-7-migration-support.md            # Opdracht module 7
+|  ├── ...                                        # Modules 2 t/m 5
+|  ├── opdracht-6-migration-support.md            # Opdracht module 6
 ├── AGENTS.md          # Framework-regels voor AI-agents
 ├── COURSE.md          # Dit document
 ├── README.md          # Installatie & uitleg van de opdrachtomgeving
