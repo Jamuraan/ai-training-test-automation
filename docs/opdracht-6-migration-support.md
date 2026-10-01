@@ -1,4 +1,4 @@
-# 📝 Module 7 - Testframework Migratie: Playwright naar Cypress
+# 📝 Module 6 - Testframework Migratie: Playwright naar Cypress
 
 > **Let op:** dit is een **bonusopdracht**. Dit is
 > een mooie uitdaging als je wilt ervaren hoe AI je kan helpen bij een grote, complexe
