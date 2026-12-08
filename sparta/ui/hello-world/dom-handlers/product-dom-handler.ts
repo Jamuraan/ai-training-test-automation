@@ -22,8 +22,8 @@ export class ProductDomHandler {
 		this.btnAddToCartRedTShirt = this._page.locator('[data-test="add-to-cart-test.allthethings()-t-shirt-(red)"]');
 		this.cartCount = this._page.locator('[data-test="shopping-cart-badge"]');
 		this.btnShoppingCart = this._page.locator('[data-test="shopping-cart-link"]');
-		this.btnBackToProducts = this._page.locator('[data-test="back-to-product"]');
-		this.productTitle = this._page.locator('[data-test="inventoryitem-name"]');
+		this.btnBackToProducts = this._page.locator('[data-test="back-to-products"]');
+		this.productTitle = this._page.locator('[data-test="inventory-item-name"]');
 	}
 
 	getProductTitleLocator(productName: string): Locator {

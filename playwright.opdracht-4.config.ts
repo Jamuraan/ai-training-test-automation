@@ -21,8 +21,8 @@ export default defineConfig({
 		{
 			name: "module-4",
 			use: { ...devices["Desktop Chrome"] },
-			dependencies: ["setup"],
-			testDir: "./tests/module-4",
+			dependencies: ["setup-ui"],
+			testDir: "./tests/module-4-error-debugging",
 		},
 	],
 });

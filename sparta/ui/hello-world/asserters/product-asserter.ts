@@ -14,8 +14,6 @@ export class ProductAsserter {
 	}
 
 	async expectBackToProductsButtonToBeVisible(): Promise<void> {
-		// bevat een logische fout voor module 4.
-		// Herstel deze tijdens de opdracht.
-		await expect(this._productDomHandler.btnBackToProducts).not.toBeVisible();
+		await expect(this._productDomHandler.btnBackToProducts).toBeVisible();
 	}
 }
