@@ -14,51 +14,51 @@ Open `xpath/pagina1_home.html` direct in de geïntegreerde browser van VS Code o
 ## Opdracht 5A
 
 1.  Zoek de Xpath van projectnaam Delta Verbinding Oost.
-    Xpath:
+    Xpath: `//a[normalize-space()='Delta Verbinding Oost']`
 
 2.  Zoek de Xpath van projectnummer PRJ-1087.
-    Xpath:
+    Xpath: `//span[normalize-space()='PRJ-1087']`
 
 3.  Herhaal opdracht 2, maar dan in combinatie met Delta Verbinding Oost.
-    Xpath:
+    Xpath: `//tr[@role='row'][.//a[normalize-space()='Delta Verbinding Oost']]//span[normalize-space()='PRJ-1087']`
 
 4.  Zoek de Xpath van de status bij Delta Verbinding Oost.
-    Xpath:
+    Xpath: `//tr[@role='row'][.//a[normalize-space()='Delta Verbinding Oost']]/td[count(ancestor::table//thead//th[normalize-space()='Status']/preceding-sibling::th)+1]//span`
 
 ## Opdracht 5B
 
 5.  Zoek de Xpath van Delta Verbinding Noord met projectnummer PRJ-1124.
-    Xpath:
+    Xpath: `//tr[@role='row'][.//span[normalize-space()='PRJ-1124']]//a[normalize-space()='Delta Verbinding Noord']`
 
 6.  Zoek de Xpath van de status van Delta Verbinding Noord met projectnummer PRJ-1124.
-    Xpath:
+    Xpath: `//tr[@role='row'][.//span[normalize-space()='PRJ-1124']]/td[count(ancestor::table//thead//th[normalize-space()='Status']/preceding-sibling::th)+1]//span`
 
 7.  Zoek de Xpath van het contractnummer van Delta Verbinding Noord met projectnummer PRJ-1124.
-    Xpath:
+    Xpath: `//tr[@role='row'][.//span[normalize-space()='PRJ-1124']]/td[count(ancestor::table//thead//th[normalize-space()='Contract']/preceding-sibling::th)+1]//span`
 
 ## Opdracht 5C
 
 8.  Zoek de Xpath van Alex Jansen binnen de sectie Contract.
-    Xpath:
+    Xpath: `//div[@id='contractSection']//tr[th[normalize-space()='Contractmanager']]/td//span`
 
 9.  Zoek de Xpath van de status van het contract.
-    Xpath:
+    Xpath: `//div[@id='contractSection']//tr[th[normalize-space()='Status']]/td//span`
 
 10. Zoek de Xpath van CON-2026-014.
-    Xpath:
+    Xpath: `//div[@id='contractSection']//tr[th[normalize-space()='Contract']]/td//span`
 
 ## Opdracht 5D
 
 11. Hoeveel resultaten krijg je als je zoekt naar Contractmanager binnen de sectie Organisatie?
-    Xpath:
-    Aantal resultaten:
+    Xpath: `//div[@id='organizationSection']//tr[th[normalize-space()='Contractmanager']]/td//span`
+    Aantal resultaten: 2 (Sam Peters en Alex Jansen)
 
 12. Zoek de Xpath van de tweede Contractmanager en gebruik een oplossing met [2] in de Xpath selector.
-    Xpath:
+    Xpath: `(//div[@id='organizationSection']//tr[th[normalize-space()='Contractmanager']])[2]/td//span`
 
 13. Er zijn meerdere wegen naar Rome en dus ook meerdere Xpaths naar Rivierkade Noord. Twee variaties:
-    Xpath 1:
-    Xpath 2:
+    Xpath 1: `//div[@class='card'][div[@class='card-head'][normalize-space()='Relaties']]//tr[th[normalize-space()='Gerelateerd project']]/td//span[normalize-space()='Rivierkade Noord']`
+    Xpath 2: `(//div[@class='card'][div[@class='card-head'][normalize-space()='Relaties']]//tr[th[normalize-space()='Gerelateerd project']])[2]/td//span`
 
 ## Opdracht 5E
 
@@ -72,16 +72,16 @@ Voorbeelden:
 `${nummerContract}` = CON-2025-008
 
 14. Maak een Xpath op basis van `${naamProject}` en `${nummerProject}`.
-    Xpath:
+    Xpath: `//tr[@role='row'][.//a[normalize-space()='${naamProject}']][.//span[normalize-space()='${nummerProject}']]`
 
 15. Gebruik `${nummerProject}` om vervolgens de Status binnen dezelfde rij te selecteren.
-    Xpath:
+    Xpath: `//tr[@role='row'][.//span[normalize-space()='${nummerProject}']]/td[count(ancestor::table//thead//th[normalize-space()='Status']/preceding-sibling::th)+1]//span`
 
 16. Gebruik `${nummerProject}` om het Contract binnen dezelfde rij te selecteren.
-    Xpath:
+    Xpath: `//tr[@role='row'][.//span[normalize-space()='${nummerProject}']]/td[count(ancestor::table//thead//th[normalize-space()='Contract']/preceding-sibling::th)+1]//span`
 
 17. Open de detailpagina van het betreffende project. Bedenk hoe je de Contractmanager binnen de sectie Contract kunt selecteren wanneer `${nummerContract}` de variabele is waarmee je het juiste contract identificeert.
-    Xpath:
+    Xpath: `//div[@id='contractSection'][.//tr[th[normalize-space()='Contract']]/td//span[normalize-space()='${nummerContract}']]//tr[th[normalize-space()='Contractmanager']]/td//span`
 
 > Tip: zeg tegen je AI tool dat `${nummerProject}` en `${nummerContract}` placeholders moeten zijn die later door een testtool worden ingevuld, zoals JOSF.
 
@@ -110,6 +110,9 @@ De wijziging is tijdelijk in de browser. Je hoeft het originele HTML-bestand nie
 Je kunt de pagina verversen om de oorspronkelijke situatie terug te krijgen.
 
 **Bonusvraag:** welke XPath is het meest bestand tegen het toevoegen van een extra rij, en waarom?
+
+**Antwoord:** na het toevoegen van de extra rij geven de XPaths van vraag 8 en 17 ineens 2 resultaten (Alex Jansen / Sam Peters én Nieuwe Testpersoon): de sectie-context is goed, maar het label `Contractmanager` is binnen die sectie niet meer uniek.
+Het meest bestand is `//div[@id='contractSection']//span[@data-field='manager']`: die gebruikt het technische attribuut `data-field` waarmee de applicatie zelf de waarde invult, in plaats van de zichtbare labeltekst of een positie. De handmatig toegevoegde rij heeft dat attribuut niet en blijft daarom buiten schot (getest: 1 resultaat).
 
 ## Tips
 
