@@ -9,6 +9,12 @@ export class ProductInvoker {
 		await productLocator.click();
 	}
 
+	async selectProducts(products: Products[]): Promise<void> {
+		for (const product of products) {
+			await this.selectProduct(product);
+		}
+	}
+
 	async viewProductDetails(product: Products): Promise<void> {
 		await this._productDomHandler.getProductTitleLocator(product).click();
 	}
