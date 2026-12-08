@@ -17,6 +17,19 @@ for (const npm of ["@playwright/test"]) {
 	});
 }
 
+// Test cases moeten via de helloWorldUi-facade (invoke/assert) werken, niet direct via de SPARTA UI-lagen.
+const forbiddenSpartaLayerImport = /from\s+["'][^"']*\/(dom-handlers|invokers|asserters)\/[^"']*["']/;
+test.describe("test files should not import DomHandlers, Invokers or Asserters directly, but use the fixture", () => {
+	const testFiles = getAllFunctionalTestFiles();
+	for (const testFile of testFiles) {
+		test(path.relative(testDir, testFile), () => {
+			const content = fs.readFileSync(testFile, "utf-8");
+			const violations = content.split("\n").filter(line => forbiddenSpartaLayerImport.test(line));
+			expect(violations).toEqual([]);
+		});
+	}
+});
+
 test("test.ts files should not be present", () => {
 	const files = getAllFilesInTestFolder();
 	const fileNames = files.map(file => path.basename(file));
