@@ -1,0 +1,30 @@
+{
+	"compilerOptions": {
+		"target": "ES2019",
+		"lib": ["ES2022", "DOM"],
+		"module": "commonjs",
+		"resolveJsonModule": true,
+		"esModuleInterop": true,
+		"forceConsistentCasingInFileNames": true,
+		"strict": true,
+		"skipLibCheck": true,
+		"strictPropertyInitialization": false,
+		"noEmit": true,
+		"types": ["cypress", "node"],
+		"paths": {
+			"@auth/*": ["./.auth/*"],
+			"@configuration/*": ["./configuration/*"],
+			"@hello-world-ui/*": ["./sparta/ui/hello-world/*"],
+			"@fixtures/*": ["./sparta/fixtures/*"],
+			"@framework/*": ["./tests/framework-unit-tests/*"]
+		}
+	},
+	"include": [
+		"./sparta/**/*.ts",
+		"./tests/**/*.ts",
+		"./.auth/**/*.ts",
+		"./configuration/**/*.ts",
+		"./cypress/**/*.ts",
+		"cypress.config.ts"
+	]
+}

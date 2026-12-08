@@ -1,0 +1,27 @@
+{
+	"name": "ai-training-test-automation-cypress",
+	"private": true,
+	"description": "SPARTA test architecture migrated from Playwright to Cypress",
+	"scripts": {
+		"compile": "tsc --noEmit",
+		"format": "oxfmt",
+		"format:check": "oxfmt --check",
+		"lint": "oxlint --type-aware",
+		"lint:fix": "oxlint --type-aware --fix",
+		"test": "cypress run",
+		"test:framework": "tsx --test \"tests/framework-unit-tests/*.spec.ts\"",
+		"test:headed": "cypress open --e2e"
+	},
+	"devDependencies": {
+		"@types/node": "^25.9.5",
+		"cypress": "^16.5.0",
+		"dotenv": "^17.3.1",
+		"envalid": "^8.1.1",
+		"oxfmt": "0.42.0",
+		"oxlint": "1.57.0",
+		"oxlint-tsgolint": "0.18.1",
+		"ts-morph": "^27.0.2",
+		"tsx": "^4.23.15",
+		"typescript": "^6.0.2"
+	}
+}
